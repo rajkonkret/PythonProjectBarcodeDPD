@@ -67,6 +67,43 @@ body {
   font-size: 12px;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.language-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e6e8ec;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.language-button {
+  min-width: 32px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #777e88;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.language-button.is-active {
+  background: #f3f4f6;
+  color: #20232a;
+}
+
+.language-button:focus-visible {
+  outline: 2px solid #dc0032;
+  outline-offset: 2px;
+}
+
 .workspace {
   width: min(640px, 100%);
   margin: 0 auto;
@@ -110,6 +147,10 @@ h1 {
 
 h1 span {
   color: #dc0032;
+}
+
+h1 .headline-first {
+  color: inherit;
 }
 
 .intro p {
@@ -302,6 +343,14 @@ button {
 
   .topbar {
     height: 70px;
+  }
+
+  .topbar-actions {
+    gap: 10px;
+  }
+
+  .topbar-label {
+    font-size: 10px;
   }
 
   .workspace {

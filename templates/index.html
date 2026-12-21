@@ -15,54 +15,61 @@
           <span class="brand-mark" aria-hidden="true">DPD</span>
           <span>BARCODE<span class="brand-dot">.</span></span>
         </a>
-        <span class="topbar-label">Narzędzie do odczytu</span>
+        <div class="topbar-actions">
+          <span class="topbar-label" data-i18n="topbarLabel">Narzędzie do odczytu</span>
+          <div class="language-switch" role="group" aria-label="Wybór języka">
+            <button type="button" class="language-button is-active" data-language="pl" aria-pressed="true">PL</button>
+            <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
       </header>
 
       <section class="workspace" aria-labelledby="page-title">
         <div class="intro">
           <span class="eyebrow"><span class="status-dot"></span> PARCEL TOOLS</span>
-          <h1 id="page-title">Znajdź numer<br><span>przesyłki.</span></h1>
-          <p>Wklej zawartość kodu kreskowego DPD. Wyodrębnimy z niego numer śledzenia.</p>
+          <h1 id="page-title"><span class="headline-first" data-i18n="headlineFirst">Znajdź numer</span><br><span data-i18n="headlineSecond">przesyłki.</span></h1>
+          <p data-i18n="intro">Wklej zawartość kodu kreskowego DPD. Wyodrębnimy z niego numer śledzenia.</p>
         </div>
 
         <form class="parser-card" id="barcode-form">
-          <label for="provider">Dostawca</label>
+          <label for="provider" data-i18n="providerLabel">Dostawca</label>
           <select id="provider" name="provider">
             {% for provider in providers %}
             <option value="{{ provider.id }}">{{ provider.display_name }}</option>
             {% endfor %}
           </select>
-          <label for="barcode">Zawartość kodu kreskowego</label>
+          <label for="barcode" data-i18n="barcodeLabel">Zawartość kodu kreskowego</label>
           <textarea
             id="barcode"
             name="barcode"
             placeholder="Wklej tutaj zeskanowany kod…"
+            data-i18n-placeholder="barcodePlaceholder"
             autocomplete="off"
             spellcheck="false"
             required
           ></textarea>
           <div class="form-footer">
-            <span class="format-hint"><span aria-hidden="true">↳</span> Wybierz przewoźnika, aby użyć jego formatu</span>
+            <span class="format-hint"><span aria-hidden="true">↳</span> <span data-i18n="formatHint">Wybierz przewoźnika, aby użyć jego formatu</span></span>
             <button type="submit" id="submit-button">
-              <span>Odczytaj kod</span>
+              <span data-i18n="submitButton">Odczytaj kod</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
           <p class="message" id="message" role="status" aria-live="polite" hidden></p>
           <div class="result" id="result" hidden>
             <div>
-              <span class="result-label">NUMER PRZESYŁKI</span>
+              <span class="result-label" data-i18n="resultLabel">NUMER PRZESYŁKI</span>
               <output id="tracking-number"></output>
             </div>
             <button class="copy-button" type="button" id="copy-button" aria-label="Kopiuj numer przesyłki">
-              Kopiuj <span aria-hidden="true">▢</span>
+              <span data-i18n="copyButton">Kopiuj</span> <span aria-hidden="true">▢</span>
             </button>
           </div>
         </form>
 
         <footer class="page-footer">
-          <span>Proste narzędzie do szybkiego odczytu etykiet.</span>
-          <span>PRYWATNIE · LOKALNIE · BEZ ZAPISYWANIA DANYCH</span>
+          <span data-i18n="footerDescription">Proste narzędzie do szybkiego odczytu etykiet.</span>
+          <span data-i18n="privacyNote">PRYWATNIE · LOKALNIE · BEZ ZAPISYWANIA DANYCH</span>
         </footer>
       </section>
     </main>

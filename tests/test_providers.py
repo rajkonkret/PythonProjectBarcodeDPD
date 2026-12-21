@@ -77,6 +77,19 @@ class ProviderApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json, {"tracking_number": "13058010599126"})
 
+    def test_api_errors_follow_selected_language(self):
+        response = self.client.post(
+            "/api/parse",
+            json={"barcode": "invalid", "provider": "dpd", "language": "en"},
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json, {"error": "Unsupported DPD barcode format."})
+
+    def test_invalid_request_is_localized(self):
+        response = self.client.post("/api/parse", json={"language": "en"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json, {"error": "Enter the barcode as text."})
+
 
 if __name__ == "__main__":
     unittest.main()
