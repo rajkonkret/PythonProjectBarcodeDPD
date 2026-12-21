@@ -1,0 +1,57 @@
+{
+  "valid": [
+    {
+      "id": "28_pl_leading_zeros",
+      "raw_scan": "%000055000000012345678101616",
+      "expected": "00000012345678"
+    },
+    {
+      "id": "28_pl_service_136",
+      "raw_scan": "%003000101632532948375136616",
+      "expected": "01632532948375"
+    },
+    {
+      "id": "28_uk_postcode_with_space",
+      "raw_scan": "%SW1 1AA05129012345681101826",
+      "expected": "05129012345681"
+    },
+    {
+      "id": "28_whitespace_and_crlf",
+      "raw_scan": " %000055001632532948444101616\r\n",
+      "expected": "01632532948444"
+    },
+    {
+      "id": "14_direct_digits",
+      "raw_scan": "01632532948422",
+      "expected": "01632532948422"
+    },
+    {
+      "id": "aztec_ascii_02",
+      "raw_scan": "[)>\u001e01\u001d02\u001d00550\u001d616\u001d101\u001d01632532948375\u001dGEOP\u001dDANE",
+      "expected": "01632532948375"
+    },
+    {
+      "id": "aztec_literal_0030_0029",
+      "raw_scan": "[)>003001002902002900550002961600291010029016325329483820029GEOP0029DANE",
+      "expected": "01632532948382"
+    }
+  ],
+  "invalid": [
+    {
+      "id": "too_short_13_chars",
+      "raw_scan": "0163253294842"
+    },
+    {
+      "id": "missing_percent_prefix",
+      "raw_scan": "0003000101632532948375136616"
+    },
+    {
+      "id": "letter_in_tracking_number",
+      "raw_scan": "%00600010163253294839U101616"
+    },
+    {
+      "id": "aztec_without_geop",
+      "raw_scan": "[)>\u001e01\u001d02\u001d00550\u001d616\u001d101\u001d01632532948375\u001dINNY\u001dDANE"
+    }
+  ]
+}
