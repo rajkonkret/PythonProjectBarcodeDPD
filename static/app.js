@@ -1,5 +1,6 @@
 const form = document.querySelector("#barcode-form");
 const barcodeInput = document.querySelector("#barcode");
+const providerInput = document.querySelector("#provider");
 const submitButton = document.querySelector("#submit-button");
 const message = document.querySelector("#message");
 const result = document.querySelector("#result");
@@ -17,7 +18,10 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/parse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ barcode: barcodeInput.value }),
+      body: JSON.stringify({
+        barcode: barcodeInput.value,
+        provider: providerInput.value,
+      }),
     });
     const data = await response.json();
 

@@ -20,12 +20,18 @@
 
       <section class="workspace" aria-labelledby="page-title">
         <div class="intro">
-          <span class="eyebrow"><span class="status-dot"></span> DPD PARCEL TOOLS</span>
+          <span class="eyebrow"><span class="status-dot"></span> PARCEL TOOLS</span>
           <h1 id="page-title">Znajdź numer<br><span>przesyłki.</span></h1>
           <p>Wklej zawartość kodu kreskowego DPD. Wyodrębnimy z niego numer śledzenia.</p>
         </div>
 
         <form class="parser-card" id="barcode-form">
+          <label for="provider">Dostawca</label>
+          <select id="provider" name="provider">
+            {% for provider in providers %}
+            <option value="{{ provider.id }}">{{ provider.display_name }}</option>
+            {% endfor %}
+          </select>
           <label for="barcode">Zawartość kodu kreskowego</label>
           <textarea
             id="barcode"
@@ -36,7 +42,7 @@
             required
           ></textarea>
           <div class="form-footer">
-            <span class="format-hint"><span aria-hidden="true">↳</span> Obsługiwany format DPD Code 128 i Aztec</span>
+            <span class="format-hint"><span aria-hidden="true">↳</span> Wybierz przewoźnika, aby użyć jego formatu</span>
             <button type="submit" id="submit-button">
               <span>Odczytaj kod</span>
               <span aria-hidden="true">→</span>
